@@ -1,15 +1,14 @@
-# Name of Your System
+# University Library Reservations
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+The University Library Reservations system is a web application designed to automate book and study material reservations in an academic library. It is used by university readers (students and faculty) to browse the catalog and reserve items online, as well as by librarians to verify availability, issue reserved books, and manage returns. Currently, reservations are handled manually via paper logbooks or in-person requests at the circulation desk, which frequently leads to double bookings, lost records, and unreturned overdue items. This system centralizes inventory tracking and automates status notifications so readers always know when their books are ready for pickup.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Риндер Владислав, ІПЗ-33 |
+| **Roles** | Reader, Librarian |
+| **Main use case** | Reserve a book (Reader submits a reservation request for an available book, Librarian approves and issues it) |
+| **Entity with a life cycle** | Reservation: Requested → Confirmed → Issued → Returned or Cancelled |
+| **External system** | E-mail service |
 
 ## Labs
 
@@ -25,12 +24,8 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 
 ## Business rules
 
-The rules of your subject area that the system must keep, whoever uses it. Write two in Lab 1; add a row whenever
-you find another one (a guard or a time event of your state machine in Lab 3 is a business rule too).
-
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
+| BR-1 | A book copy can have at most one active reservation (in state Requested, Confirmed, or Issued) at a time. |
+| BR-2 | A reader cannot place a new reservation if they have any overdue issued book or already hold three active reservations. |
 
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->

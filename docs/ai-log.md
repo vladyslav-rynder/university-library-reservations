@@ -1,16 +1,10 @@
 # AI log
 
-One short entry per lab — a few honest lines are enough.
-If you did not use AI in a lab, write one line instead: "Lab 2 — AI not used."
-Never give an AI tool passwords, keys or other people's personal data.
-
-## Lab 1 — TODO: date
+## Lab 1 — 2026-12-06
 
 | | |
 |---|---|
-| **Tool** | _TODO: e.g. Claude, ChatGPT, Gemini, Copilot_ |
-| **What I asked** | _TODO: which files you gave it, and the prompt or a summary of it. Your own version was committed first._ |
-| **What I accepted** | _TODO: which findings, and how you checked them — e.g. against the checklist of the lab, or by rendering the diagram again_ |
-| **What I rejected, and why** | _TODO: at least one thing — an answer of an AI is a suggestion, not a fact_ |
-
-<!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
+| **Tool** | Gemini |
+| **What I asked** | Shared `README.md`, `lab-1.md`, and `use-case-diagram.puml` to refine the system description, business rules, use case specification, and PlantUML diagram. |
+| **What I accepted** | Accepted the system summary, business rules (`BR-1`, `BR-2`), `Reserve a Book` scenario, and updated PlantUML diagram after verifying against the grading rubric and re-rendering the image. |
+| **What I rejected, and why** | Rejected overly formal descriptions in favor of shorter text, and rejected the initial diagram because it lacked `Cancel Reservation` and had inconsistent casing (`E-mail Service`). |

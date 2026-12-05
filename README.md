@@ -1,6 +1,6 @@
 # University Library Reservations
 
-The University Library Reservations system is a web application designed to automate book and study material reservations in an academic library. It is used by university readers (students and faculty) to browse the catalog and reserve items online, as well as by librarians to verify availability, issue reserved books, and manage returns. Currently, reservations are handled manually via paper logbooks or in-person requests at the circulation desk, which frequently leads to double bookings, lost records, and unreturned overdue items. This system centralizes inventory tracking and automates status notifications so readers always know when their books are ready for pickup.
+The University Library Reservations system is an application that allows students and faculty to browse the library catalog and reserve books online. Librarians can manage reservations, book availability, and returns. The system replaces manual processes, prevents double bookings, and notifies users when their books are ready for pickup.
 
 | | |
 |---|---|

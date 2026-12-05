@@ -7,34 +7,32 @@
 Source: [use-case-diagram.puml](use-case-diagram.puml)
 
 | Actor | Kind | What they want from the system |
-|---|---|---|
-| **Role One** | primary, a person | _TODO_ |
-| **Role Two** | primary, a person | _TODO_ |
-| **External System** | supporting, an external system | _TODO: what the system uses it for_ |
+| :--- | :--- | :--- |
+| **Reader** | primary, a person | Search books, reserve available copies, and cancel reservations. |
+| **Librarian** | primary, a person | Confirm reservation requests, issue books, and record returns. |
+| **E-mail service** | supporting, an external system | Send automated status and overdue notifications to readers. |
 
-## Use case specification: UC2 Do Something Else
-
-<!-- Replace the title with the number and the name of YOUR main use case — the same name as in the diagram. -->
+## Use case specification: Reserve a Book
 
 | Field | Content |
-|---|---|
-| **Primary actor** | _TODO: the actor who starts the use case_ |
+| :--- | :--- |
+| **Primary actor** | Reader |
 | **Level** | user goal |
-| **Precondition** | _TODO: what is already true before the use case starts (for example: the customer is signed in)_ |
-| **Success guarantee** | _TODO: what is true in the system after success — something you could check in the database_ |
+| **Precondition** | Reader is logged in. |
+| **Success guarantee** | A new Reservation record is created in the `Requested` state, the book copy is marked as reserved, and a confirmation e-mail is sent. |
 
 **Main success scenario**
 
-1. _TODO: Role One does …_
-2. _TODO: System does …_
-3. _TODO_
-4. _TODO_
-5. _TODO_
+1. Reader searches the catalog and selects a book with an available copy.
+2. Reader submits a reservation request for the selected book copy.
+3. System validates the reader's eligibility and copy availability.
+4. System creates a `Reservation` in the `Requested` state and locks the copy.
+5. System triggers the E-mail service to send a reservation confirmation to the Reader.
 
 **Extensions**
 
-- **2a.** _TODO: the condition_:
-  _TODO: what the system does. The use case continues at step … / The use case ends._
-- **4a.** _TODO_
+- **3a.** Reader has an overdue book or already holds three active reservations: System rejects the request with an eligibility error message. The use case ends.
+- **3b.** Another reader reserved the last available copy just moments earlier: System notifies the Reader that no copies are available. The use case ends.
+- **5a.** E-mail service is temporarily unavailable: System keeps the `Requested` reservation and queues the e-mail for retry. The use case continues.
 
-**Words used above.** _TODO (optional): every word that a reader could understand in two ways, with one meaning._
+**Terms used above.** *Active reservation*: a reservation in state `Requested`, `Confirmed`, or `Issued`.
